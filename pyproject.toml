@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-post-system"
+version = "0.1.0"
+description = "Generic multi-platform (Instagram/Threads/note/Substack) auto-posting engine"
+requires-python = ">=3.11"
+dependencies = [
+  "Pillow>=11,<13",
+  "PyYAML>=6,<7",
+  "python-dotenv>=1,<2",
+  "requests>=2.32,<3",
+  "opencv-python-headless>=4.10,<5",
+  "playwright>=1.53,<2",
+  "curl-cffi>=0.9,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]
